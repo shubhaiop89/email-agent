@@ -1,0 +1,101 @@
+---
+email_inbox_analysis:
+  description: Fetch and analyze all emails in the inbox to classify them by type
+    (spam, promotional, personal, business), detect urgency levels, and identify VIP
+    senders. Create comprehensive categorization with confidence scores and detailed
+    reasoning for each classification.
+  expected_output: |-
+    A detailed analysis report in markdown format containing:
+    - Total email count and categories breakdown
+    - List of emails classified by type with confidence scores
+    - Identified VIP senders and urgency markers
+    - Suspicious emails flagged for further review
+    - Recommended actions for each email category
+  agent: email_analysis_classification_specialist
+spam_promotional_email_filtering:
+  description: Based on the email analysis, identify and create filtering rules for
+    spam and promotional emails. Detect marketing emails disguised as personal communications,
+    build blacklists for persistent spammers, and create comprehensive filtering strategies
+    for cold outreach and sales emails.
+  expected_output: |-
+    A comprehensive filtering strategy document in markdown format including:
+    - Spam detection rules and patterns identified
+    - Blacklist of problematic senders
+    - Marketing email detection criteria
+    - Cold outreach filtering rules
+    - Recommended Gmail filters and labels to implement
+    - List of emails recommended for immediate deletion or archiving
+  agent: spam_promotional_filter_manager
+  context:
+  - email_inbox_analysis
+priority_inbox_organization:
+  description: Using the email analysis, create a priority-based inbox organization
+    system. Set up VIP sender highlighting, implement urgency detection for time-sensitive
+    emails, separate actionable emails from informational ones, and establish custom
+    priority rules based on content and sender patterns.
+  expected_output: |-
+    A priority inbox setup guide in markdown format containing:
+    - VIP sender list with classification criteria
+    - Urgency detection rules and keywords
+    - Actionable vs. FYI email categorization system
+    - Custom priority rules and their implementation
+    - Gmail priority inbox configuration recommendations
+    - Color coding and label system for different priority levels
+  agent: priority_vip_management_specialist
+  context:
+  - email_inbox_analysis
+thread_management_organization:
+  description: Analyze email threads to identify completed conversations for auto-archiving,
+    create summaries for long threads, mark resolved threads as done, and suggest
+    inactive threads for archiving. Optimize overall inbox organization and reduce
+    visual clutter.
+  expected_output: |-
+    A thread management report in markdown format including:
+    - List of completed threads recommended for archiving
+    - Summaries of long threads (5+ messages)
+    - Resolved threads marked for completion
+    - Inactive threads (no activity in 30+ days) for archiving
+    - Thread organization rules and automation suggestions
+    - Conversation cleanup recommendations
+  agent: thread_organization_manager
+  context:
+  - email_inbox_analysis
+smart_response_generation:
+  description: Create intelligent draft responses for routine emails including confirmations,
+    thank-you messages, and simple questions. Generate quick response templates for
+    common situations and prepare auto-reply suggestions for frequent requests while
+    maintaining the user's communication style.
+  expected_output: |-
+    A comprehensive response package in markdown format containing:
+    - Draft responses for identified routine emails
+    - 10-15 quick response templates for common scenarios
+    - Auto-reply suggestions for frequent requests
+    - Communication style analysis and recommendations
+    - Template categorization by email type and urgency
+    - Instructions for implementing automated responses
+  agent: smart_response_generator
+  context:
+  - email_inbox_analysis
+  - priority_inbox_organization
+email_analytics_performance_report:
+  description: Generate comprehensive email analytics including time saved calculations,
+    response time analysis, identification of top senders and time wasters, optimal
+    email checking schedule suggestions, and actionable insights for improving email
+    efficiency based on current patterns.
+  expected_output: |-
+    A detailed analytics dashboard report in markdown format featuring:
+    - Monthly time saved projections from automation
+    - Average response time metrics and improvements
+    - Top 10 senders and their email types
+    - Time waster identification and blocking recommendations
+    - Optimal email checking schedule based on patterns
+    - Email volume trends and peak activity times
+    - Actionable insights for further email optimization
+    - ROI analysis of the decluttering system
+  agent: email_analytics_optimization_expert
+  context:
+  - email_inbox_analysis
+  - spam_promotional_email_filtering
+  - priority_inbox_organization
+  - thread_management_organization
+  - smart_response_generation
